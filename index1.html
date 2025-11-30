@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Weather App Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-overlay">
+        <div class="spinner-border text-light" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="text-light mt-3">Fetching weather data...</p>
+    </div>
+
+    <!-- Weather Alert -->
+    <div id="weatherAlert" class="alert alert-warning alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x" style="display: none; z-index: 1050; margin-top: 20px;">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        <span id="alertMessage"></span>
+        <button type="button" class="btn-close" aria-label="Close"></button>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-cloud-sun me-2"></i>Weather App Pro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#"><i class="fas fa-home me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about"><i class="fas fa-info-circle me-1"></i>About this App</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <i class="fas fa-map-marker-alt me-1"></i>Quick Cities
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item quick-city" href="#" data-city="Delhi"><i class="fas fa-city me-2"></i>Delhi</a></li>
+                            <li><a class="dropdown-item quick-city" href="#" data-city="Mumbai"><i class="fas fa-city me-2"></i>Mumbai</a></li>
+                            <li><a class="dropdown-item quick-city" href="#" data-city="Bangalore"><i class="fas fa-city me-2"></i>Bangalore</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item quick-city" href="#" data-city="New York"><i class="fas fa-globe me-2"></i>New York</a></li>
+                            <li><a class="dropdown-item quick-city" href="#" data-city="London"><i class="fas fa-globe me-2"></i>London</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <button id="locationBtn" class="nav-link btn btn-link text-decoration-none">
+                            <i class="fas fa-location-arrow me-1"></i>Use My Location
+                        </button>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <div class="input-group">
+                        <input id="city" class="form-control" type="search" placeholder="Search city..." aria-label="Search">
+                        <button class="btn btn-outline-light" type="submit" id="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <!-- Current Date & Time -->
+        <div class="row mt-4">
+            <div class="col text-center">
+                <div class="glass-card p-3 mb-4">
+                    <h5 class="text-light mb-2" id="currentDateTime"></h5>
+                    <small class="text-light opacity-75" id="timezone"></small>
+                </div>
+            </div>
+        </div>
+
+        <h1 class="my-4 text-center text-light">
+            <i class="fas fa-thermometer-half me-3"></i>
+            Weather for <span id="cityName" class="text-warning">Delhi</span>
+            <small class="d-block mt-2 text-light opacity-75" id="countryName"></small>
+        </h1>
+
+        <main>
+            <div class="row row-cols-1 row-cols-md-3 mb-3 text-center">
+                <div class="col">
+                    <div class="glass-card mb-4 weather-card" data-aos="fade-up">
+                        <div class="card-header py-3">
+                            <h4 class="my-0 fw-normal text-light">
+                                <i class="fas fa-thermometer-half me-2 text-danger"></i>Temperature
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <h1 class="card-title pricing-card-title text-light">
+                                <span id="temp2" class="temperature-display">--</span>
+                                <small class="text-muted fw-light">°C</small>
+                            </h1>
+                            <ul class="list-unstyled mt-3 mb-4 text-light">
+                                <li class="mb-2"><i class="fas fa-temperature-high me-2 text-warning"></i>Current: <span id="temp" class="fw-bold">--°C</span></li>
+                                <li class="mb-2"><i class="fas fa-temperature-low me-2 text-info"></i>Min: <span id="min_temp" class="fw-bold">--°C</span></li>
+                                <li class="mb-2"><i class="fas fa-temperature-high me-2 text-danger"></i>Max: <span id="max_temp" class="fw-bold">--°C</span></li>
+                            </ul>
+                            <button type="button" class="w-100 btn btn-gradient btn-lg glow-btn">
+                                <i class="fas fa-chart-line me-2"></i>Temperature Trends
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="glass-card mb-4 weather-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="card-header py-3">
+                            <h4 class="my-0 fw-normal text-light">
+                                <i class="fas fa-tint me-2 text-primary"></i>Humidity Info
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <h1 class="card-title pricing-card-title text-light">
+                                <span id="humidity2" class="humidity-display">--</span>
+                                <small class="text-muted fw-light">%</small>
+                            </h1>
+                            <ul class="list-unstyled mt-3 mb-4 text-light">
+                                <li class="mb-2"><i class="fas fa-tint me-2 text-primary"></i>Humidity: <span id="humidity" class="fw-bold">--%</span></li>
+                                <li class="mb-2"><i class="fas fa-eye me-2 text-success"></i>Feels like: <span id="feels_like" class="fw-bold">--°C</span></li>
+                                <li class="mb-2"><i class="fas fa-cloud me-2 text-secondary"></i>Cloud cover: <span id="cloud_pct" class="fw-bold">--%</span></li>
+                            </ul>
+                            <button type="button" class="w-100 btn btn-gradient btn-lg glow-btn">
+                                <i class="fas fa-chart-area me-2"></i>Humidity Analysis
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="glass-card mb-4 weather-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card-header py-3">
+                            <h4 class="my-0 fw-normal text-light">
+                                <i class="fas fa-wind me-2 text-info"></i>Wind & Sun Info
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <h1 class="card-title pricing-card-title text-light">
+                                <span id="wind_speed2" class="wind-display">--</span>
+                                <small class="text-muted fw-light">km/h</small>
+                            </h1>
+                            <ul class="list-unstyled mt-3 mb-4 text-light">
+                                <li class="mb-2"><i class="fas fa-wind me-2 text-info"></i>Wind speed: <span id="wind_speed" class="fw-bold">-- km/h</span></li>
+                                <li class="mb-2"><i class="fas fa-compass me-2 text-warning"></i>Direction: <span id="wind_degrees" class="fw-bold">--°</span></li>
+                                <li class="mb-2"><i class="fas fa-sun me-2 text-warning"></i>Sunrise: <span id="sunrise" class="fw-bold">--:--</span></li>
+                                <li class="mb-2"><i class="fas fa-moon me-2 text-info"></i>Sunset: <span id="sunset" class="fw-bold">--:--</span></li>
+                            </ul>
+                            <button type="button" class="w-100 btn btn-gradient btn-lg glow-btn">
+                                <i class="fas fa-chart-line me-2"></i>Wind Patterns
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weather Forecast Section -->
+            <div class="row mb-4" data-aos="fade-up">
+                <div class="col">
+                    <div class="glass-card p-4">
+                        <h3 class="text-center text-light mb-4">
+                            <i class="fas fa-calendar-week me-2"></i>5-Day Forecast
+                        </h3>
+                        <div id="forecast" class="row">
+                            <!-- Forecast will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="display-6 text-center mb-4 text-light" data-aos="fade-in">
+                <i class="fas fa-globe-asia me-3"></i>Popular Cities Weather
+            </h2>
+
+            <div class="table-responsive" data-aos="fade-up">
+                <div class="glass-card p-0">
+                    <table class="table text-center table-dark table-striped" id="citiesTable">
+                        <thead class="table-dark">
+                            <tr>
+                                <th style="width: 15%;"><i class="fas fa-city me-2"></i>City</th>
+                                <th style="width: 10%;"><i class="fas fa-cloud me-1"></i>Cloud</th>
+                                <th style="width: 10%;"><i class="fas fa-eye me-1"></i>Feels Like</th>
+                                <th style="width: 10%;"><i class="fas fa-tint me-1"></i>Humidity</th>
+                                <th style="width: 10%;"><i class="fas fa-temperature-high me-1"></i>Max</th>
+                                <th style="width: 10%;"><i class="fas fa-temperature-low me-1"></i>Min</th>
+                                <th style="width: 10%;"><i class="fas fa-sun me-1"></i>Sunrise</th>
+                                <th style="width: 10%;"><i class="fas fa-moon me-1"></i>Sunset</th>
+                                <th style="width: 8%;"><i class="fas fa-thermometer me-1"></i>Temp</th>
+                                <th style="width: 7%;"><i class="fas fa-wind me-1"></i>Wind</th>
+                            </tr>
+                        </thead>
+                        <tbody id="citiesTableBody">
+                            <!-- Cities data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 text-center">
+        <div class="container">
+            <div class="glass-card p-3">
+                <p class="text-light mb-0">
+                    <i class="fas fa-code me-2"></i>Weather App Pro - Real-time weather data
+                    <span class="ms-3"><i class="fas fa-clock me-1"></i>Last updated: <span id="lastUpdated"></span></span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+</html>
